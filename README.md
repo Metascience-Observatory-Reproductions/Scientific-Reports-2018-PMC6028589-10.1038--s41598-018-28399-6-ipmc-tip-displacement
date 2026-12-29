@@ -263,6 +263,7 @@ cover the rest of the reproduction.
 | `compare.csv` | table, row, voltage, stream position, Table 3 base, multiplier, draw, published, generated, diff |
 | `checks.py` | observations 1–7 |
 | `make_overlays.py` | reads Figure 15 from the article PDF, writes `figure_comparison.csv` and `overlays/figure_15_overlay.png` |
+| `fetch_sources.py` | downloads the published PDF that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `figure_comparison.csv` | per table and voltage: table mean, curve height read from Figure 15, difference |
 | `overlays/figure_15_overlay.png` | Figure 15 as published and with the tables' means drawn on top |
 | `screen/` | `rngdetect screen` output for Tables 3 and 4 |
@@ -276,7 +277,7 @@ pip install -r requirements.txt
 python replay.py
 python checks.py
 octave --no-gui --quiet replay.m
-python make_overlays.py   # needs the article PDF in sources/
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
